@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "NEXUS X",
+  "short_name": "NEXUS X",
+  "description": "Sensi, mira e desempenho para Free Fire.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080a11",
+  "theme_color": "#080a11",
+  "categories": ["games", "utilities"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
