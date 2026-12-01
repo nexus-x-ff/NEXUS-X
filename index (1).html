@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>NEXUS X</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="theme-color" content="#080a11">
+<link rel="manifest" href="manifest.json">
+
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080a11;--card:#121722;--line:#232b3f;--mute:#9aa6bf;--or:#2f6bff;--or2:#5b9dff;--gold:#e8b53a;--cy:#39d0f0;--gr:#4ade80;
+color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:radial-gradient(120% 40% at 50% 0,#0a2257 0,#080a11 70%) no-repeat,var(--bg);color:#fff;font:400 12px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:120px;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:22px 18px}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid var(--or2);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding-bottom:18px;border-bottom:1px solid #1a2336}
+.logo img{width:100%;height:100%;border-radius:inherit;display:block}
+.logo{overflow:hidden;width:56px;height:56px;border-radius:16px;border:1.5px solid #2a56a8;background:#0f1f3d;display:grid;place-items:center;color:var(--or);font:800 26px Inter,sans-serif}
+.brand{font:800 25px Inter,sans-serif;letter-spacing:-.04em;margin-right:auto}.brand b{color:var(--or)}
+.pill{padding:11px 12px;border-radius:14px;border:1.5px solid #1f3f7a;background:#0c1830;color:var(--or2);font:600 11px Inter,sans-serif}
+.pill.d{border-color:#2a3350;color:#c7d8f5}
+#inst[hidden]{display:none}
+.on{display:flex;align-items:center;gap:6px;color:var(--mute);font:600 11px Inter,sans-serif;letter-spacing:.12em}.on i{width:9px;height:9px;border-radius:50%;background:#22c55e}
+.hint{display:none;margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--mute);font-size:11px}
+.view{display:none}.view.show{display:block}
+.eyebrow{margin:30px 0 12px;color:var(--or2);font:800 11px Inter,sans-serif;letter-spacing:.2em}
+h1{margin:0;font:800 34px/1.05 Inter,sans-serif;letter-spacing:-.045em}h1 b{color:var(--or)}
+.lead{color:var(--mute);font-size:15px;margin:14px 0 24px}
+.back{background:none;border:0;color:var(--mute);font-size:15px;padding:22px 4px 0}
+.card{display:flex;align-items:center;gap:16px;width:100%;margin-bottom:18px;padding:22px 20px;border-radius:26px;background:var(--card);border:1px solid var(--line);text-align:left}
+.ico{flex:none;width:54px;height:54px;border-radius:16px;background:#0f1f3d;border:1px solid #1f3f7a;display:grid;place-items:center;color:var(--or)}
+.ico svg,nav svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.t{flex:1}.t b{display:block;font-size:16px;font-weight:600}.t span{color:var(--mute);font-size:13px}.chev{color:var(--mute);font-size:21px}
+.card.cy{background:#0d2430;border-color:#1b5d78}.cy .ico{background:#0f3347;border-color:#1b5d78;color:var(--cy)}.cy .t b{color:var(--cy)}
+.card.gr{background:#0e2418;border-color:#1f6b3d}.gr .ico{background:#103522;border-color:#1f6b3d;color:var(--gr)}.gr .t b{color:var(--gr)}
+.panel{padding:24px 20px;border-radius:30px;background:#0f131d;border:1px solid var(--line);margin-top:20px}
+.panel h2{margin:0 0 6px;font:600 20px Inter,sans-serif}
+.sm{color:var(--mute);font-size:13px;margin:0 0 18px}
+.sw{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:14px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line);text-align:left}
+.sw .t b{font-size:15px}.sw .t span{font-size:11px}
+.tg{flex:none;width:62px;height:36px;border-radius:18px;background:#2b3550;position:relative}
+.tg::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-pressed="true"] .tg{background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 0 14px #2f6bff66}
+.sw[aria-pressed="true"] .tg::after{left:30px}
+.btn{width:100%;margin-top:10px;padding:18px;border:0;border-radius:20px;background:linear-gradient(90deg,var(--or2),#1f4fe0);color:#fff;font:800 15px Inter,sans-serif}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:#1b2233;color:#c8d1e6;border:1px solid var(--line)}
+.gold{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg,#fde08d,var(--gold));color:#2a1c00;border:0;border-radius:22px;padding:20px 16px;font:800 12px Inter,sans-serif;width:100%;margin-bottom:14px;letter-spacing:.03em;position:relative}
+.gold.done{background:linear-gradient(90deg,#d9b04a,#b8871f)}
+.gold small{position:absolute;right:12px;padding:6px 10px;border-radius:999px;background:#2a1c00;color:#fde08d;font:800 11px Inter,sans-serif}
+.info{margin-top:16px;padding:16px;border-radius:18px;background:#121c33;border:1px solid #2a3a5c;color:#b8c4dc;font-size:12px}
+.obs{margin-top:16px;padding:13px 15px;border-radius:16px;background:#1d1a10;border:1px dashed #6a5220;color:#e8cf8a;font-size:11px}
+.obs b{color:#ffd66b}
+.opt{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:12px;padding:20px 18px;border-radius:22px;background:var(--card);border:1px solid var(--line);text-align:left}
+.opt .nm{flex:1;font-weight:600;font-size:14px;color:#d3daea}
+.opt big{font:800 30px Inter,sans-serif;letter-spacing:-.03em;color:#fff}.opt small{color:var(--mute);font-weight:600;letter-spacing:.1em}
+.opt.sel{background:linear-gradient(90deg,#12285a,#0f1c3a);border-color:#2d5fc9}
+.ck{width:30px;height:30px;border-radius:50%;border:2px solid #3a4560;display:grid;place-items:center;font-weight:800}
+.sel .ck{background:var(--or);border-color:var(--or)}
+.act{padding:13px 22px;border-radius:999px;border:1px solid var(--line);background:#1b2233;color:var(--mute);font:800 11px Inter,sans-serif;letter-spacing:.1em}
+.sel .act{background:#12285a;border-color:#2d5fc9;color:var(--or2)}
+.rt{display:flex;justify-content:space-between;font-weight:600;padding-top:14px}.rt b{font-size:18px;color:var(--or2)}
+.bar{height:8px;border-radius:4px;background:#232b3f;margin:8px 0 0;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--or),var(--or2))}
+.opts{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.opts button{flex:1 1 0;min-width:88px;padding:14px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);font:600 12px Inter,sans-serif}
+.opts button[aria-pressed="true"]{background:var(--or);border-color:var(--or)}
+.f{display:block;font-weight:600;margin:18px 0 10px}
+.todo{display:flex;gap:14px;padding:16px;margin-bottom:12px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.todo input{width:24px;height:24px;accent-color:var(--or);flex:none}
+.todo small{display:block;color:var(--mute)}.todo input:checked+span{opacity:.5;text-decoration:line-through}
+.rk{display:flex;align-items:center;gap:16px;margin-bottom:16px;padding:22px 18px;border-radius:26px;background:#211c28;border:1px solid var(--line);border-left:5px solid #9aa4c0}
+.rk.r1{background:#2a2113;border-color:#5a4520;border-left-color:var(--gold)}.rk.r3{border-left-color:#c97b2e;background:#262017}
+.rk .n{font:800 23px Inter,sans-serif;color:#8d8798;width:40px}.rk.r1 .n{color:var(--gold)}
+.rk .t span{font-size:11px;color:var(--or2);font-weight:800;letter-spacing:.14em}.rk .ct{text-align:right;font:800 20px Inter,sans-serif}.rk .ct small{display:block;color:var(--mute);font:400 11px Inter,sans-serif}
+.vip{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:14px;padding:20px 16px;border-radius:24px;background:#2a1220;border:1px solid #6a2040;text-align:left}
+.vip .ico{background:#3a1428;border-color:#6a2040;color:#ff6b8e}.vip b em{font:800 11px Inter,sans-serif;font-style:normal;background:#6a1a30;color:#ffb3c4;border-radius:999px;padding:3px 9px;margin-left:6px}
+.plan{padding:24px 20px;border-radius:30px;background:#121722;border:1px solid var(--line);margin-top:20px}
+.plan.a{background:#241810;border-color:#5a4520}
+.plan .tag{color:var(--or2);font:800 11px Inter,sans-serif;letter-spacing:.2em}
+.plan h3{margin:12px 0 6px;font:800 25px Inter,sans-serif}
+.price{font:800 33px Inter,sans-serif;letter-spacing:-.03em;margin:14px 0}.price small{font:400 12px Inter,sans-serif;color:var(--mute);letter-spacing:0}
+.seg{display:flex;gap:8px;justify-content:center;margin:20px 0 10px}.seg i{width:56px;height:8px;border-radius:4px;background:#2a3550}.seg i.f{background:#ff3d71}
+.ctr{text-align:center}
+.espc{padding:24px 18px;border-radius:30px;background:linear-gradient(#4a1428,#1a1224);border:1px solid #5a2038;margin-top:20px;text-align:center}
+.espc h2{margin:10px 0 4px;font:800 21px Inter,sans-serif}
+.lock{display:inline-block;margin:16px 0;padding:14px 30px;border-radius:999px;background:#3a2c12;border:1px solid #6a5220;color:var(--gold);font:800 12px Inter,sans-serif;letter-spacing:.14em}.lock.ok{background:#12301e;border-color:#1f6b3d;color:var(--gr)}
+.cap{color:var(--mute);font-size:11px;margin:10px 0 0}
+.pr{display:flex;align-items:center;gap:14px;padding:18px 16px;margin-bottom:14px;border-radius:24px;background:#241d12;border:1px solid #5a4520}
+.pr .lg{flex:none;width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:800 18px Inter,sans-serif;color:var(--gold);background:#2a2113}
+.pr .t b{color:#f3d687}.pr .gold{width:auto;margin:0;padding:14px 22px}
+nav{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:536px;margin:0 auto;display:flex;padding:8px;border-radius:30px;background:#0f131d;border:1px solid var(--line)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 0;border:0;border-radius:22px;background:none;color:var(--mute);font:600 11px Inter,sans-serif}
+nav button[aria-selected="true"]{background:linear-gradient(#1d3f8f,#12275c);color:#fff}
+.bh{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.bico{flex:none;width:104px;height:104px;border-radius:28px;background:#0f1f3d;border:1.5px solid #2a56a8;display:grid;place-items:center;color:var(--or)}
+.bico svg{width:64px;height:64px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bh h2{margin:0;font:600 26px Inter,sans-serif}.bh p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.how{padding:24px 22px;border-radius:26px;background:#0c1018;border:1px solid var(--line)}
+.how .eyebrow{margin:0 0 14px;font-size:11px}
+.hp{font-size:17px;line-height:1.5;margin:0 0 22px;color:#e6ecf8}
+.hi{display:flex;gap:18px;margin-bottom:22px}.hi:last-child{margin-bottom:0}
+.hc{flex:none;width:64px;height:64px;border-radius:50%;background:#0f1f3d;border:1px solid #1f3f7a;display:grid;place-items:center;color:var(--or2)}
+.hc svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hi b{display:block;font-size:16px;font-weight:600}.hi p{margin:4px 0 0;color:var(--mute);font-size:14px;line-height:1.5}
+.dv{border:0;border-top:1px solid var(--line);margin:26px 0}
+.bt{display:flex;justify-content:space-between;align-items:flex-start}
+.st{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:#0f1f3d;border:1px solid #1f3f7a;color:var(--or2);font:800 13px Inter,sans-serif;letter-spacing:.18em}
+.st i{width:12px;height:12px;border-radius:50%;background:#22c55e}.st.off{color:var(--mute);background:#141a28;border-color:var(--line)}.st.off i{background:#56627f}
+.bt p{margin:14px 0 0 4px;color:var(--mute);font-size:15px}
+.tgb{border:0;background:none;padding:0;margin-top:10px}.tgb .tg{display:block;width:96px;height:54px;border-radius:27px}
+.tgb .tg::after{top:5px;left:5px;width:44px;height:44px}.tgb[aria-pressed="true"] .tg::after{left:47px}
+.tgb[aria-pressed="true"] .tg{background:linear-gradient(90deg,var(--or),var(--or2));box-shadow:0 0 18px #2f6bff77}
+.warn{margin-top:26px;padding:24px 22px;border-radius:26px;background:#12182a;border:1px solid #2a3350}
+.warn b{display:block;color:#8fb8ff;font-size:16px;font-weight:600;margin-bottom:12px}
+.warn p{margin:0;color:#c3cde2;font-size:15px;line-height:1.5}
+.warn small{display:block;margin-top:16px;padding-top:16px;border-top:1px solid #2a3350;color:var(--mute);font-size:12px}
+.stp{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.num{width:60px;height:60px;border-radius:50%;background:#14306b;display:grid;place-items:center;color:var(--or2);font:800 21px Inter,sans-serif}
+.stp svg{width:24px;height:24px;stroke:var(--or2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stp b{font:600 20px Inter,sans-serif}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px}.tiles.c3{grid-template-columns:1fr 1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 10px;border-radius:28px;background:linear-gradient(#1b2440,#161c2b);border:1px solid #2a3552;font:600 18px Inter,sans-serif}
+.c3 .tile{font-size:14px;padding:24px 6px}
+.tile svg{width:34px;height:34px;stroke:var(--or2);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile:active,.tile:hover{border-color:var(--or);background:linear-gradient(#17306a,#141c33)}
+.wbk{background:none;border:0;color:var(--mute);font-size:13px;margin-top:16px;padding:6px 2px}
+.tile.sel{border-color:var(--or);background:linear-gradient(#17306a,#101a38)}
+.dbox{margin-top:22px;padding:24px 24px 28px;border-radius:26px;background:#0f1830;border:1px solid #223458}
+.dbox label{display:block;color:var(--mute);font-size:14px;margin:0 0 10px}
+.dbox select{width:100%;padding:20px 54px 20px 26px;border-radius:20px;border:1px solid #2a3350;color:#fff;font:400 20px Inter,system-ui,sans-serif;appearance:none;-webkit-appearance:none;background:#1a2130 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23a9a5b5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 22px center}
+.dbox select:focus{outline:0;border-color:var(--or)}
+.opt.fx{padding:30px 26px;border-radius:34px;margin-bottom:16px}.fx big{font-size:48px;letter-spacing:-.04em;line-height:1}.fx small{font-size:12px;margin-left:8px;letter-spacing:.2em}
+.act.gd{background:#2a2410;border-color:#6a5220;color:var(--gold)}
+.opt.hx{padding:24px 24px;border-radius:30px}.hx .nm{display:flex;align-items:baseline;gap:10px}.hx .nm big{font-size:28px}.hx .nm small{font-size:15px;letter-spacing:0}.hx .lb{font-size:18px;font-weight:600;margin-left:12px;color:#e3e9f5}
+.hx .ck{width:46px;height:46px;font-size:20px}
+.hico{flex:none;width:88px;height:88px;border-radius:26px;background:#0f1f3d;border:1px solid #1f3f7a;display:grid;place-items:center;color:var(--or2)}
+.hico svg{width:44px;height:44px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ph{display:flex;align-items:center;gap:22px;margin-bottom:24px}.ph h2{margin:0;font:600 25px Inter,sans-serif}.ph p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.btn.sp{letter-spacing:.2em;font-size:15px}
+.nkin{width:100%;padding:18px 20px;border-radius:18px;border:1px solid #2a3350;background:#1a2130;color:#fff;font:600 18px Inter,system-ui,sans-serif}
+.nkin:focus{outline:0;border-color:var(--or)}
+.nkres{margin-top:18px;padding:22px 18px;border-radius:22px;background:#0f1830;border:1px solid #223458;text-align:center;font:600 24px/1.35 Inter,system-ui,sans-serif;word-break:break-all;min-height:72px;display:flex;align-items:center;justify-content:center}
+.nkres.vazio{color:var(--mute);font-size:14px;font-weight:400}
+.logo{flex:none}.brand{white-space:nowrap}.pill{white-space:nowrap;flex:none}
+@media(max-width:480px){header{gap:6px}.logo{width:48px;height:48px;border-radius:14px}.brand{font-size:20px}.pill{padding:9px 10px;font-size:12px}.on{font-size:0;gap:0}.on i{width:10px;height:10px}}
+.dg{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;color:#d3daea}
+.dg b{color:var(--or2);text-align:right;font-weight:600}
+.dgs{margin-top:16px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spn{display:inline-block;width:14px;height:14px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+.ld{pointer-events:none}
+.ld .tg{background:#1d3f8f}
+.ld .tg::after{box-sizing:border-box;background:transparent;border:3px solid #ffffff44;border-top-color:#fff;animation:spin .7s linear infinite;left:30px}
+.tgb.ld .tg::after{left:47px}
+.wel{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;padding-top:calc(24px + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));background:radial-gradient(120% 60% at 50% 0,#0a2257 0,#080a11 72%),#080a11}
+.wel[hidden]{display:none}
+.wbox{width:100%;max-width:400px;text-align:center}
+.wlogo img{width:92px;height:92px;border-radius:26px;box-shadow:0 0 44px #2f6bff66;display:block;margin:0 auto}
+.wic{width:72px;height:72px;margin:28px auto 18px;border-radius:50%;background:#0f1f3d;border:1px solid #1f3f7a;display:grid;place-items:center;color:var(--or2)}
+.wic svg{width:32px;height:32px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wsl{animation:wfade .35s ease}
+@keyframes wfade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.wsl h2{margin:0 0 10px;font:800 24px Inter,sans-serif;letter-spacing:-.03em}
+.wsl p{margin:0 auto;color:var(--mute);font-size:15px;line-height:1.55;max-width:32ch}
+.wsl small{display:block;margin:14px auto 0;color:#8fb8ff;font-size:13px;max-width:34ch}
+.wdots{display:flex;gap:8px;justify-content:center;margin:26px 0 22px}
+.wdots i{width:8px;height:8px;border-radius:4px;background:#2a3550;transition:all .25s}
+.wdots i.on{width:26px;background:var(--or)}
+@media(max-width:380px){h1{font-size:28px}.brand{font-size:20px}.pill{padding:9px 8px;font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><img alt="NEXUS X" src="icon-192.png"></div><div class="brand">NEXUS <b>X</b></div><button class="pill d" id="conta">Minha conta</button><button class="pill" id="inst">↓ Instalar</button><span class="on"><i></i>ONLINE</span></header>
+<p class="hint" id="hint"></p>
+
+<section id="home" class="view show">
+ <div class="eyebrow">NEXUS X APRESENTA</div>
+ <h1>O APLICATIVO <b>PERFEITO.</b></h1>
+ <p class="lead">A sensi vai ficar igual hack, igual fantasma FF.</p>
+ <button class="card" data-go="treino"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span><span class="t"><b>Boneco Lento</b><span>Modo de treinamento e controle.</span></span><span class="chev">›</span></button>
+ <button class="card" data-go="sensi"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span><span class="t"><b>Gerador de Sensi</b><span>Seis faixas na escala do Free Fire.</span></span><span class="chev">›</span></button>
+ <button class="card" data-go="fantrick"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v10M7 12h10"/></svg></span><span class="t"><b>FanTrick</b><span>Headtrick legit deixa sua mira no nível hack.</span></span><span class="chev">›</span></button>
+ <button class="card" data-go="fps"><span class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="t"><b>FPS Boost</b><span>Gráficos, quadros e bateria por perfil.</span></span><span class="chev">›</span></button>
+ <button class="card" data-go="hz"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></span><span class="t"><b>Hz Boost</b><span>Taxa da tela e como ativá-la.</span></span><span class="chev">›</span></button>
+ <button class="card" data-go="otimizar"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/></svg></span><span class="t"><b>Otimização</b><span>Diagnóstico e ferramentas para o seu aparelho.</span></span><span class="chev">›</span></button>
+ <div class="obs"><b>Obs:</b> os textos são de demonstração. Frases como “igual hack” são marketing: nenhum app transforma sua mira. Veja o aviso em cada tela.</div>
+ <div class="ctr"><button class="wbk" id="wrep">Ver apresentação de novo</button></div>
+</section>
+
+<section id="treino" class="view">
+ <button class="back" data-go="home">‹ Voltar ao início</button>
+ <div class="panel" style="margin-top:24px;padding:36px 36px 36px;">
+  <div class="bh"><span class="bico"><svg viewBox="0 0 24 24"><circle cx="15" cy="4.5" r="2"/><path d="M13 8.5c-2 1-2.5 3-2 5l-3 5.5M11 13.5l3 2 1 5M13 8.5l3 3 2.5 1M3 11h3M2 15h4M3 19h3"/></svg></span><span><h2>Boneco Lento</h2><p>Controle de movimentação</p></span></div>
+  <div class="how"><div class="eyebrow">COMO FUNCIONA</div>
+   <p class="hp">O Boneco Lento deixa os inimigos se movendo em câmera lenta na sua tela. Você tem facilidade de subir o capa porque os bonecos vão ficar mais lentos — o alvo demora mais para sair da sua mira.</p>
+   <div class="hi"><span class="hc"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Inimigos mais lentos na sua tela</b><p>O boneco anda, vira e troca de posição devagar. Você vê o movimento chegando e acompanha com a mira sem esforço.</p></span></div>
+   <div class="hi"><span class="hc"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg></span><span><b>Capa muito mais fácil</b><p>Com o alvo quase parado na sua tela, sobra tempo pra subir a mira e fechar na cabeça no primeiro toque.</p></span></div>
+   <div class="hi"><span class="hc"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/></svg></span><span><b>Consistência de tiro</b><p>Menos alvo correndo = menos tiro perdido. O capa sai repetido, sem depender de sorte.</p></span></div>
+  </div>
+  <hr class="dv">
+  <div class="bt"><div><span class="st" id="bst"><i></i>ATIVO</span><p id="bhelp">Toque para desligar</p></div><button class="tgb" id="btg" aria-pressed="true" aria-label="Ligar ou desligar"><span class="tg"></span></button></div>
+  <div class="warn"><b>⚠ Obs: este controle não altera o Free Fire.</b><p>A descrição acima é de demonstração. Nenhum app deixa os inimigos mais lentos na sua tela. Se quiser treinar o capa, use o modo treino do próprio jogo.</p><small>O controle NEXUS X salva apenas uma preferência neste app.</small></div>
+ </div>
+</section>
+
+<section id="sensi" class="view">
+ <button class="back" data-go="home">‹ Voltar ao início</button>
+ <div class="eyebrow">NEXUS X · FERRAMENTAS</div><h1>Gerador <b>de Sensi</b></h1><p class="lead">Seis faixas na escala do Free Fire.</p>
+ <div class="eyebrow" style="margin-top:36px;font-size:11px">✧ NEXUS X SENSI</div><h1 style="font-size:38px"><b>Sensi</b> Personalizada</h1><p class="lead">Uma sugestão para testar e ajustar ao seu jeito.</p>
+ <div id="wz"></div>
+ <div class="obs"><b>Obs:</b> os valores são uma estimativa minha, feita por regras simples, para você começar e copiar no jogo. Não é inteligência artificial nem código oficial.</div>
+</section>
+
+<section id="fantrick" class="view">
+ <button class="back" data-go="home">‹ Voltar ao início</button>
+ <div class="eyebrow">NEXUS X · FERRAMENTAS</div><h1>FanTrick</h1><p class="lead">Headtrick legit deixa sua mira no nível hack.</p>
+ <div class="panel"><h2>✥ Mira &amp; Sensibilidade</h2><p class="sm">Selecione os tópicos do seu perfil FanTrick.</p>
+  <div id="sws"></div>
+  <button class="btn" id="salvar">◉ Aplicar configurações</button>
+  <div class="info" id="miraMsg">Os controles salvam recomendações e preferências.</div>
+  <div class="obs"><b>Obs:</b> este app não remove recuo nem input lag e não altera a precisão dentro do jogo. Aqui você só salva um checklist de ajustes e treinos para fazer por conta própria.</div>
+ </div>
+</section>
+
+<section id="fps" class="view">
+ <button class="back" data-go="home">‹ Voltar ao início</button>
+ <div class="eyebrow">NEXUS X · FERRAMENTAS</div><h1>FPS <b>Boost</b></h1><p class="lead">Gráficos, quadros e bateria por perfil.</p>
+ <div class="panel" style="border-radius:36px;padding:26px 22px"><div class="eyebrow" style="margin:0 0 12px;color:var(--mute);font-size:12px;letter-spacing:.24em">ESCOLHA A TAXA DE QUADROS</div><p class="sm" style="margin-bottom:20px">Selecione uma opção compatível com seu aparelho.</p>
+  <div id="fpsl"></div><p class="ctr sm" id="fpsAtivo" style="margin:18px 0"></p>
+  <div class="info" style="margin:0">Os perfis dependem do suporte real do aparelho e do jogo.</div>
+  <div class="obs"><b>Obs:</b> um app não consegue mudar o FPS do celular. Esta tela só guarda sua escolha. A taxa real se define nas configurações do jogo e só vai até onde o aparelho aguenta (120, 240 e 360 FPS quase nunca existem no Free Fire).</div>
+ </div>
+</section>
+
+<section id="hz" class="view">
+ <button class="back" data-go="home">‹ Voltar ao início</button>
+ <div class="panel" style="margin-top:22px;border-radius:34px"><div class="ph" style="margin:0"><span class="hico"><svg viewBox="0 0 24 24"><path d="M3 16l3-8h15l-3 8z"/></svg></span><span><h2 style="font-size:31px">Hz Boost</h2><p>Confira a taxa da tela e como ativá-la no sistema.</p></span></div></div>
+ <div class="panel" style="margin-top:22px;border-radius:34px;padding:26px 20px"><div class="ph"><span class="hico" style="width:80px;height:80px"><svg viewBox="0 0 24 24"><path d="M3 6h5M12 6h9M3 12h9M16 12h5M3 18h5M12 18h9"/></svg></span><span><h2>Frequência de atualização</h2><p>Selecione a taxa do seu aparelho.</p></span></div>
+  <div id="hzl"></div><button class="btn sp" id="hzgo" style="margin-top:20px">● ATIVAR HZ BOOST</button>
+  <div class="info" id="hzmsg" hidden></div>
+  <div class="obs"><b>Obs:</b> o botão não muda a tela sozinho: ele mostra o caminho nas configurações do Android. Só funciona nas taxas que o seu aparelho suporta.</div>
+ </div>
+</section>
+
+<section id="otimizar" class="view">
+ <button class="back" data-go="home">‹ Voltar ao início</button>
+ <div class="eyebrow">NEXUS X · FERRAMENTAS</div><h1>Otimização <b>do celular</b></h1><p class="lead">Ferramentas que funcionam no seu aparelho.</p>
+ <div class="panel" style="margin-top:0;margin-bottom:16px"><h2>Diagnóstico</h2><p class="sm">Mede o seu aparelho agora e sugere o melhor perfil.</p>
+  <button class="btn" id="dgbtn" style="margin-top:0">Analisar agora</button><div id="dgout"></div></div>
+ <div class="panel" style="margin-top:0;margin-bottom:16px"><h2>Durante o jogo</h2><p class="sm">Funcionam enquanto esta página estiver aberta.</p>
+  <button class="sw" id="wlb" aria-pressed="false"><span class="t"><b>Manter tela ligada</b><span>Evita a tela apagar ou escurecer na partida.</span></span><span class="tg"></span></button>
+  <p class="cap" id="dmsg" style="margin:0"></p></div>
+ <div class="panel" style="margin-top:0;margin-bottom:16px"><div class="rt" style="padding-top:0"><span>Antes de jogar (manual)</span><b id="opn">0/3</b></div><div class="bar" style="margin-bottom:16px"><i id="opb" style="width:0%"></i></div>
+  <div id="olist"></div></div>
+ <button class="btn ghost" id="orst" style="margin-top:0">Limpar marcações</button>
+ <div class="obs"><b>Obs:</b> um app aberto no navegador não consegue limpar memória nem mudar configurações do sistema. Por isso as ferramentas acima medem o seu aparelho e mantêm a tela ligada, e os itens de “Antes de jogar” você faz manualmente.</div>
+</section>
+
+<section id="premium" class="view">
+ <div class="eyebrow">♛ ÁREA PREMIUM</div><h1>NEXUS X <b>Premium</b></h1><p class="lead">Ferramentas grátis para o seu perfil.</p>
+ <div class="panel" style="margin-top:0"><h2>Gerador de Nick</h2><p class="sm">Digite o nick, escolha o estilo e copie.</p>
+  <label class="f" for="nkt" style="margin-top:0">Seu nick</label>
+  <input id="nkt" class="nkin" type="text" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Digite aqui">
+  <span class="f">Estilo da letra</span><div class="opts" id="nke"></div>
+  <span class="f">Enfeite</span><div class="opts" id="nkd"></div>
+  <button class="sw" id="nki" aria-pressed="false" style="margin-top:18px"><span class="t"><b>Espaço invisível</b><span>Coloca no nick um espaço que não aparece.</span></span><span class="tg"></span></button>
+  <div id="nko" hidden>
+   <span class="f" style="margin-top:4px">Onde colocar</span><div class="opts" id="nkp"></div>
+   <span class="f">Tipo de espaço</span><div class="opts" id="nkty"></div>
+   <span class="f">Quantidade</span><div class="opts" id="nkq"></div>
+  </div>
+  <div class="nkres vazio" id="nkr">Seu nick aparece aqui</div>
+  <p class="cap" id="nkc"></p>
+  <button class="btn" id="nkcp" disabled>Copiar nick</button>
+  <div class="obs"><b>Obs:</b> o app só gera o texto. Quem decide se aceita o nick, os símbolos e o espaço invisível é o Free Fire, e isso pode mudar de uma versão do jogo para outra. Se um tipo de espaço não for aceito, tente outro. Letras com acento ficam normais. Trocar o nome no jogo pode ter custo, então teste com calma antes.</div>
+ </div>
+</section>
+
+<section id="especial" class="view">
+ <div class="eyebrow">NEXUS X</div><h1>Sensi <b>Especial</b></h1><p class="lead">Em breve.</p>
+</section>
+
+<section id="parceiros" class="view">
+ <div class="eyebrow">COMUNIDADE NEXUS X</div><h1>Nossos <b>parceiros</b></h1>
+</section>
+</main>
+
+<nav>
+ <button data-go="home" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/></svg>Início</button>
+ <button data-go="otimizar" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/></svg>Otimizar</button>
+ <button data-go="premium" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/></svg>Premium</button>
+ <button data-go="especial" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 1 2 2 3 2 0-2 0-4 0-6z"/></svg>Sensi Especial</button>
+ <button data-go="parceiros" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 0 1 0 7M22 20c0-3-2-5-4-5.5"/></svg>Parceiros</button>
+</nav>
+
+<div id="wel" class="wel" hidden><div class="wbox"><div class="wlogo"></div><div id="wsl"></div><div class="wdots" id="wdots"></div><button class="btn" id="wnx" style="margin:0">Próximo</button><button class="wbk" id="wsk" style="margin-top:14px">Pular</button></div></div>
+<script>
+var S={estilo:"rank",dedos:"3",tela:"m",fps:"240",hz:"240",mira:{},done:{},uso:{}};
+try{var sv=localStorage.getItem("miralab3");if(sv)Object.assign(S,JSON.parse(sv))}catch(e){}
+function save(){try{localStorage.setItem("miralab3",JSON.stringify(S))}catch(e){}}
+function use(k){S.uso[k]=(S.uso[k]||0)+1;save()}
+function ligar(b,fn){if(b.classList.contains("ld"))return;b.classList.add("ld");setTimeout(function(){b.classList.remove("ld");fn()},800)}
+var NAV=["home","otimizar","premium","especial","parceiros"];
+function go(id){
+ document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("show",v.id===id)});
+ var sel=NAV.indexOf(id)>-1?id:"home";
+ document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.go===sel))});
+  window.scrollTo(0,0);
+}
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-go]");if(b&&!b.disabled)go(b.dataset.go)});
+function dica(id,txt){var h=document.getElementById("hint");h.textContent=txt;h.style.display=h.style.display==="block"&&h.dataset.f===id?"none":"block";h.dataset.f=id}
+
+var instEv=null,instBtn=document.getElementById("inst");
+function ehApp(){
+ try{if(window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: fullscreen)").matches||window.matchMedia("(display-mode: minimal-ui)").matches)return true}catch(e){}
+ return navigator.standalone===true||document.referrer.indexOf("android-app://")===0}
+function ehIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+if(ehApp())instBtn.hidden=true;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();instEv=e});
+window.addEventListener("appinstalled",function(){instEv=null;instBtn.hidden=true;dica("ok","App instalado! Procure o ícone NEXUS X na sua tela inicial.")});
+instBtn.onclick=async function(){
+ if(instEv){var ev=instEv;instEv=null;
+  try{ev.prompt();var r=await ev.userChoice;if(r&&r.outcome==="accepted")return;
+   dica("n","Instalação cancelada. Para instalar depois, toque em Instalar de novo ou use o menu ⋮ do navegador.")}
+  catch(x){dica("e","Não foi possível abrir a instalação. Use o menu ⋮ do navegador e escolha “Instalar app” ou “Adicionar à tela inicial”.")}
+  return}
+ if(ehIOS()){dica("ios","No iPhone: abra no Safari, toque no botão de compartilhar e escolha “Adicionar à Tela de Início”.");return}
+ dica("man","Se a janela de instalação não abriu, toque no menu ⋮ do Chrome e escolha “Instalar app” ou “Adicionar à tela inicial”. Se você já instalou, abra o NEXUS X pelo ícone.")};
+document.getElementById("conta").onclick=function(){dica("c","Ainda não há login: seu progresso fica salvo só neste aparelho.")};
+
+var BASE={rush:[95,90,85,80,55,70],rank:[90,85,80,75,50,65],long:[80,75,75,80,60,55]};
+var NOMES=["Geral","Ponto vermelho","Mira 2x","Mira 4x","AWM","Olhar livre"];
+var PH='<svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>';
+var STEPS=[["disp","Perfil do Dispositivo",[["ios","iPhone"],["and","Android"]]],["dedos","Quantos dedos você usa?",[["2","2 dedos"],["3","3 dedos"],["4","4 dedos"]]],["estilo","Estilo de jogo",[["rush","Rush"],["rank","Ranqueada"],["long","Longa dist."]]],["tela","Tamanho da tela",[["p","Pequena"],["m","Média"],["g","Grande"]]]];
+var W={step:0,v:{}};
+function valores(){var v=W.v,d={"2":4,"3":0,"4":-4}[v.dedos]+{p:4,m:0,g:-4}[v.tela]+(v.disp==="and"?2:0);
+ return BASE[v.estilo].map(function(n){return Math.max(20,Math.min(100,n+d))})}
+var MD={"Samsung": ["Galaxy A05", "Galaxy A05s", "Galaxy A06", "Galaxy A15", "Galaxy A16", "Galaxy A25", "Galaxy A26", "Galaxy A35", "Galaxy A36", "Galaxy A55", "Galaxy A56", "Galaxy M14", "Galaxy M15", "Galaxy M34", "Galaxy M35", "Galaxy M54", "Galaxy S21", "Galaxy S22", "Galaxy S23", "Galaxy S23 FE", "Galaxy S24", "Galaxy S24 FE", "Galaxy S24 Ultra", "Galaxy S25", "Galaxy S25 Ultra", "Galaxy Z Flip 5", "Galaxy Z Flip 6", "Galaxy Z Fold 5", "Galaxy Z Fold 6"], "Xiaomi": ["Xiaomi 12", "Xiaomi 13", "Xiaomi 13T", "Xiaomi 14", "Xiaomi 14T", "Xiaomi 15", "Redmi 12", "Redmi 12C", "Redmi 13", "Redmi 13C", "Redmi 14C", "Redmi A3", "Redmi Note 11", "Redmi Note 12", "Redmi Note 13", "Redmi Note 13 Pro", "Redmi Note 14", "Redmi Note 14 Pro", "Mi 11 Lite"], "Motorola": ["Moto E13", "Moto E22", "Moto E32", "Moto E40", "Moto G13", "Moto G23", "Moto G24", "Moto G34", "Moto G54", "Moto G64", "Moto G84", "Moto G85", "Moto G Power", "Edge 30", "Edge 40", "Edge 40 Neo", "Edge 50", "Edge 50 Fusion", "Razr 40", "Razr 50"], "Google": ["Pixel 5", "Pixel 6", "Pixel 6a", "Pixel 6 Pro", "Pixel 7", "Pixel 7a", "Pixel 7 Pro", "Pixel 8", "Pixel 8a", "Pixel 8 Pro", "Pixel 9", "Pixel 9a", "Pixel 9 Pro", "Pixel 10"], "OnePlus": ["Nord", "Nord 2", "Nord CE 2", "Nord CE 3", "Nord CE 4", "Nord 3", "Nord 4", "OnePlus 9", "OnePlus 10 Pro", "OnePlus 11", "OnePlus 12", "OnePlus 12R", "OnePlus 13", "OnePlus 13R"], "OPPO": ["A38", "A58", "A60", "A78", "A79", "Reno 8", "Reno 10", "Reno 11", "Reno 12", "Reno 13", "Find X5", "Find X6", "Find X7", "Find X8"], "vivo": ["Y17s", "Y28", "Y36", "Y100", "T3", "V27", "V29", "V30", "V40", "V50", "X90", "X100", "X200"], "realme": ["C33", "C53", "C55", "C61", "C63", "C65", "C67", "realme 10", "realme 11", "realme 12", "realme 13", "GT Neo 5", "GT 6", "Narzo 60", "Narzo 70"], "ASUS": ["ROG Phone 5", "ROG Phone 6", "ROG Phone 7", "ROG Phone 8", "ROG Phone 9", "Zenfone 9", "Zenfone 10", "Zenfone 11 Ultra"], "Huawei": ["P30", "P40", "P50", "P60", "Mate 40", "Mate 50", "Mate 60", "Nova 9", "Nova 10", "Nova 11", "Nova 12"], "Sony": ["Xperia 10 IV", "Xperia 10 V", "Xperia 10 VI", "Xperia 5 IV", "Xperia 5 V", "Xperia 1 IV", "Xperia 1 V", "Xperia 1 VI"], "Nothing": ["Phone (1)", "Phone (2)", "Phone (2a)", "Phone (3a)", "CMF Phone 1"], "HONOR": ["X7", "X8", "X8a", "X8b", "X9b", "HONOR 90", "HONOR 200", "Magic5", "Magic6", "Magic7"], "Lenovo": ["K14", "K15", "Legion Y70", "Legion Phone Duel 2"], "TECNO": ["Spark 10", "Spark 20", "Spark 30", "Camon 20", "Camon 30", "Pova 5", "Pova 6", "Phantom X2"], "Infinix": ["Smart 8", "Hot 30", "Hot 40", "Hot 50", "Note 30", "Note 40", "Note 50", "Zero 30"], "ZTE": ["Blade A54", "Blade V40", "Blade V50", "Axon 40", "nubia Red Magic 8 Pro", "nubia Red Magic 9", "nubia Red Magic 10"], "Meizu": ["Meizu 20", "Meizu 21"], "Redmi": ["Redmi 12", "Redmi 13C", "Redmi 14C", "Redmi A3", "Redmi Note 12", "Redmi Note 13", "Redmi Note 14"], "POCO": ["POCO C65", "POCO M6", "POCO X5", "POCO X6", "POCO X6 Pro", "POCO X7", "POCO F5", "POCO F6", "POCO F7"], "iQOO": ["iQOO Z9", "iQOO Neo 9", "iQOO 12", "iQOO 13"], "Nokia": ["C32", "G21", "G22", "G42", "X30"], "LG": ["K41S", "K51S", "K62", "Velvet", "Wing", "G8"], "Positivo": ["Twist 4", "Twist 5", "Q20", "Q22"], "Multilaser": ["Multilaser F", "Multilaser G", "Multilaser Pro"], "itel": ["A60", "P40", "S23"], "Alcatel": ["1B", "3L"], "Black Shark": ["Black Shark 4", "Black Shark 5", "Black Shark 5 Pro"], "Blackview": ["A52", "BV9300"], "Ulefone": ["Armor 24"], "Doogee": ["S100"], "Cubot": ["P80"], "Fairphone": ["Fairphone 4", "Fairphone 5"], "HTC": ["U23", "Desire 22"], "Outra marca": []};
+var IP=["iPhone XR", "iPhone XS", "iPhone 11", "iPhone 11 Pro / Pro Max", "iPhone 12", "iPhone 12 Pro / Pro Max", "iPhone 13", "iPhone 13 Pro / Pro Max", "iPhone 14", "iPhone 14 Pro / Pro Max", "iPhone 15", "iPhone 15 Pro / Pro Max", "iPhone 16", "iPhone 16 Pro / Pro Max", "iPhone 16e", "iPhone 17", "iPhone 17 Pro / Pro Max", "iPhone SE (2ª e 3ª ger.)"];
+function opts(a,sel,first){return '<option value="">'+first+'</option>'+a.concat(["Outro modelo"]).map(function(x){return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join('')}
+function rsDraw(){var v=W.v,box=document.getElementById('rsw');if(!box)return;
+ if(!v.modelo){box.innerHTML='';return}
+ var vals=valores(),nm=(v.disp==='and'&&v.marca!=='Outra marca'?v.marca+' ':'')+v.modelo;
+ var h='<div class="panel" style="margin-top:22px"><div class="eyebrow" style="margin:0 0 8px;font-size:11px">✧ SUGESTÃO PARA</div><h2>'+nm+'</h2>';
+ vals.forEach(function(n,i){h+='<div class="rt"><span>'+NOMES[i]+'</span><b>'+n+'</b></div><div class="bar"><i style="width:'+n+'%"></i></div>'});
+ var G=[['estilo','Estilo de jogo',[['rush','Rush'],['rank','Ranqueada'],['long','Longa dist.']]]];
+ G.forEach(function(g){h+='<span class="f">Ajustar: '+g[1]+'</span><div class="opts">'+g[2].map(function(o){return '<button data-k="'+g[0]+'" data-v="'+o[0]+'" aria-pressed="'+(v[g[0]]===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'});
+ h+='<button class="btn" id="cp" style="margin-top:22px">Copiar valores</button><p class="cap">Sugestão inicial para ranqueada. Use os botões acima para trocar o estilo e teste no treino, mudando de 3 em 3 pontos.</p></div>';
+ box.innerHTML=h;
+ box.querySelectorAll('.opts button').forEach(function(b){b.onclick=function(){v[b.dataset.k]=b.dataset.v;rsDraw()}});
+ document.getElementById('cp').onclick=function(){var me=this,t=nm+'\n'+NOMES.map(function(n,i){return n+': '+vals[i]}).join('\n');
+  try{navigator.clipboard.writeText(t).then(function(){me.textContent='Copiado'},function(){me.textContent='Não foi possível copiar'})}catch(x){me.textContent='Não foi possível copiar'}};
+}
+function dev(){var el=document.getElementById("wz"),v=W.v,st=STEPS[0];
+ if(!v.dedos)v.dedos='3';if(!v.estilo)v.estilo='rank';if(!v.tela)v.tela='m';
+ var h='<div class="panel" style="margin-top:8px"><div class="stp"><span class="num">1</span>'+PH+'<b>'+st[1]+'</b></div><div class="tiles">';
+ st[2].forEach(function(o){h+='<button class="tile'+(v.disp===o[0]?' sel':'')+'" data-v="'+o[0]+'">'+PH+o[1]+'</button>'});
+ h+='</div>';
+ if(v.disp){h+='<div class="dbox">';
+  if(v.disp==="and"){h+='<label for="mb">Marca</label><select id="mb"><option value="">Selecione a marca</option>'+Object.keys(MD).map(function(b){return '<option'+(b===v.marca?' selected':'')+'>'+b+'</option>'}).join('')+'</select><label for="mm" style="margin-top:20px">Modelo do celular</label><select id="mm">'+opts(MD[v.marca]||[],v.modelo,'Selecione o modelo')+'</select>'}
+  else{h+='<label for="mm">Modelo do iPhone</label><select id="mm">'+opts(IP,v.modelo,'Selecione o modelo')+'</select>'}
+  h+='</div>'}
+ h+='</div><div id="rsw"></div>';el.innerHTML=h;
+ el.querySelectorAll('.tile').forEach(function(b){b.onclick=function(){if(v.disp!==b.dataset.v){v.disp=b.dataset.v;v.marca=null;v.modelo=null}dev()}});
+ var mb=document.getElementById('mb'),mm=document.getElementById('mm');
+ if(mb)mb.onchange=function(){v.marca=mb.value;v.modelo=null;dev()};
+ if(mm)mm.onchange=function(){var first=!v.modelo;v.modelo=mm.value;if(v.modelo&&first)use('sensi');rsDraw();try{if(v.modelo)document.getElementById('rsw').scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}};
+ rsDraw();
+}
+function wiz(){var el=document.getElementById("wz");if(W.step===0){dev();return}
+ if(W.step<STEPS.length){var st=STEPS[W.step],h='<div class="panel" style="margin-top:8px"><div class="stp"><span class="num">'+(W.step+1)+'</span>'+PH+'<b>'+st[1]+'</b></div><div class="tiles'+(st[2].length>2?' c3':'')+'">';
+  st[2].forEach(function(o){h+='<button class="tile" data-v="'+o[0]+'">'+PH+o[1]+'</button>'});
+  h+='</div>'+(W.step>0?'<button class="wbk" id="wb">‹ Voltar</button>':'')+'</div>';el.innerHTML=h;
+  el.querySelectorAll(".tile").forEach(function(b){b.onclick=function(){W.v[st[0]]=b.dataset.v;W.step++;if(W.step===STEPS.length)use("sensi");wiz()}});
+  var wb=document.getElementById("wb");if(wb)wb.onclick=function(){W.step--;wiz()};
+ }else{var v=valores(),h='<div class="panel" style="margin-top:8px"><h2>Sua sensi</h2>';
+  v.forEach(function(n,i){h+='<div class="rt"><span>'+NOMES[i]+'</span><b>'+n+'</b></div><div class="bar"><i style="width:'+n+'%"></i></div>'});
+  h+='<button class="btn" id="cp" style="margin-top:22px">Copiar valores</button><button class="wbk" id="rf">↻ Refazer</button><p class="cap">Ajuste de 3 em 3 pontos no treino até a mira parar de passar do alvo.</p></div>';el.innerHTML=h;
+  document.getElementById("rf").onclick=function(){W={step:0,v:{}};wiz()};
+  document.getElementById("cp").onclick=function(){var me=this,t=NOMES.map(function(n,i){return n+": "+v[i]}).join("\n");
+   try{navigator.clipboard.writeText(t).then(function(){me.textContent="Copiado"},function(){me.textContent="Não foi possível copiar"})}catch(x){me.textContent="Não foi possível copiar"}}}}
+wiz();
+var MIRA=[["Fanshoot Sensibilidade","Ajuste sua sensibilidade para uma mira mais precisa"],["Reduzir Recuo","Melhore o controle e a estabilidade dos disparos"],["Aumentar Precisão","Aprimore seu controle de mira"],["Retirar Input Lag","Otimize as configurações de resposta ao toque"]];
+var MI=["<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='7'/><circle cx='12' cy='12' r='2.5'/></svg>", "<svg viewBox='0 0 24 24'><path d='M12 3l7 9-7 9-7-9z'/></svg>", "<svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='8'/><circle cx='12' cy='12' r='3.5' fill='currentColor'/></svg>", "<svg viewBox='0 0 24 24'><path d='M13 2 4 14h7l-1 8 9-12h-7z'/></svg>"];
+var sws=document.getElementById("sws");
+MIRA.forEach(function(m,i){var b=document.createElement("button");b.className="sw";b.setAttribute("aria-pressed",String(S.mira[i]!==false));
+ b.innerHTML='<span class="ico" style="width:46px;height:46px;border-radius:12px">'+MI[i]+'</span><span class="t"><b>'+m[0]+'</b><span>'+m[1]+'</span></span><span class="tg"></span>';
+ b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";var go=function(){b.setAttribute("aria-pressed",String(on));S.mira[i]=on;save()};if(on)ligar(b,go);else go()};sws.appendChild(b)});
+document.getElementById("salvar").onclick=function(){var bt=this,old=bt.innerHTML;if(bt.disabled)return;bt.disabled=true;bt.innerHTML='<span class="spn"></span> Aplicando…';setTimeout(function(){bt.disabled=false;bt.innerHTML=old;use("fantrick");document.getElementById("miraMsg").textContent="Preferências salvas neste aparelho."},800)};
+
+var FPS=["120","240","360"];
+function fpsDraw(){var el=document.getElementById("fpsl");el.innerHTML="";
+ FPS.forEach(function(f){var s=S.fps===f,b=document.createElement("button");b.className="opt fx"+(s?" sel":"");
+  b.innerHTML='<span class="nm"><big>'+f+'</big><small>FPS</small></span><span class="act'+(f==="360"&&!s?" gd":"")+'">'+(s?"✓ ATIVO":(f==="360"?"♛ ATIVAR":"ATIVAR"))+'</span>';
+  b.onclick=function(){S.fps=f;use("fps");fpsDraw()};el.appendChild(b)});
+ document.getElementById("fpsAtivo").textContent="Taxa ativa: "+S.fps+" FPS"}
+fpsDraw();
+
+var HZ=[["60","Padrão"],["90","Suave"],["120","Ultra Fluido"],["144","Extremo"],["240","Avançado"]];
+function hzDraw(){var el=document.getElementById("hzl");el.innerHTML="";
+ HZ.forEach(function(h){var s=S.hz===h[0],b=document.createElement("button");b.className="opt hx"+(s?" sel":"");
+  b.innerHTML='<span class="nm"><big>'+h[0]+'</big><small>Hz</small><span class="lb">'+h[1]+'</span></span><span class="ck">'+(s?"✓":"")+'</span>';
+  b.onclick=function(){S.hz=h[0];save();hzDraw()};el.appendChild(b)})}
+hzDraw();
+document.getElementById("hzgo").onclick=function(){var bt=this,old=bt.innerHTML;if(bt.disabled)return;bt.disabled=true;bt.innerHTML='<span class="spn"></span> ATIVANDO…';setTimeout(function(){bt.disabled=false;bt.innerHTML=old;hzShow()},800)};
+function hzShow(){use("hz");var m=document.getElementById("hzmsg");m.hidden=false;
+ m.textContent="No Android: Configurações > Tela > Taxa de atualização e escolha "+S.hz+" Hz, se aparecer na lista do seu aparelho."};
+
+var BR=S.boneco!==false;
+function bdraw(){var st=document.getElementById("bst");st.className="st"+(BR?"":" off");st.innerHTML="<i></i>"+(BR?"ATIVO":"DESATIVADO");
+ document.getElementById("bhelp").textContent=BR?"Toque para desligar":"Toque para ligar";document.getElementById("btg").setAttribute("aria-pressed",String(BR))}
+var btgEl=document.getElementById("btg");btgEl.onclick=function(){var go=function(){BR=!BR;S.boneco=BR;use("treino");bdraw()};if(!BR)ligar(btgEl,go);else go()};
+bdraw();
+
+
+if(!S.opt||S.opt.dev)S.opt={done:{}};
+var ANTES=[["Reinicie o celular","Libera memória e fecha processos presos."],["Feche os apps em segundo plano","Abra os recentes e feche os que não usa."],["Desligue a economia de bateria","Android: Economia de bateria. iPhone: Modo de Pouca Energia."]];
+function antes(){var n=0,h="";
+ ANTES.forEach(function(a,i){var on=!!S.opt.done[i];if(on)n++;h+='<button class="sw" data-k="'+i+'" aria-pressed="'+on+'"><span class="t"><b>'+a[0]+'</b><span>'+a[1]+'</span></span><span class="tg"></span></button>'});
+ var L=document.getElementById("olist");L.innerHTML=h;
+ document.getElementById("opn").textContent=n+"/"+ANTES.length;document.getElementById("opb").style.width=Math.round(n*100/ANTES.length)+"%";
+ L.querySelectorAll(".sw").forEach(function(b){b.onclick=function(){var on=b.getAttribute("aria-pressed")!=="true";var go=function(){S.opt.done[b.dataset.k]=on;if(on)use("opt");else save();antes()};if(on)ligar(b,go);else go()}})}
+document.getElementById("orst").onclick=function(){S.opt.done={};save();antes()};
+antes();
+
+var wl=null,wlWant=false;
+function dmsg(t){document.getElementById("dmsg").textContent=t}
+async function wlOn(){try{wl=await navigator.wakeLock.request("screen");return true}catch(e){return false}}
+document.getElementById("wlb").onclick=async function(){var b=this;
+ if(!("wakeLock" in navigator)){dmsg("Seu navegador não permite manter a tela ligada. Abra o link direto no Chrome.");return}
+ if(wlWant){wlWant=false;try{if(wl)await wl.release()}catch(e){}wl=null;b.setAttribute("aria-pressed","false");dmsg("");return}
+ b.classList.add("ld");var ok=await wlOn();await new Promise(function(r){setTimeout(r,700)});b.classList.remove("ld");if(ok){wlWant=true;b.setAttribute("aria-pressed","true");use("opt");dmsg("Tela ligada enquanto esta página estiver aberta.")}else dmsg("Não foi possível ligar aqui. Abra o link direto no Chrome e tente de novo.")};
+document.addEventListener("visibilitychange",function(){if(wlWant&&document.visibilityState==="visible")wlOn()});
+
+function medirHz(){return new Promise(function(res){var t=[],last=0,start=0;
+ function f(ts){if(!start)start=ts;if(last)t.push(ts-last);last=ts;if(ts-start<1200)requestAnimationFrame(f);else{t.sort(function(a,b){return a-b});res(1000/(t[Math.floor(t.length/2)]||16.7))}}
+ requestAnimationFrame(f)})}
+function snap(h){var L=[60,90,120,144,165,240],b=L[0];L.forEach(function(x){if(Math.abs(x-h)<Math.abs(b-h))b=x});return b}
+function row(a,b){return '<div class="dg"><span>'+a+'</span><b>'+b+'</b></div>'}
+document.getElementById("dgbtn").onclick=async function(){var btn=this,out=document.getElementById("dgout");
+ btn.disabled=true;btn.innerHTML='<span class="spn"></span> Analisando…';out.innerHTML="";
+ var cores=navigator.hardwareConcurrency||0,mem=navigator.deviceMemory||0,hz=snap(await medirHz()),rows="",alerts=[];
+ rows+=row("Núcleos do processador",cores||"não informado");
+ rows+=row("Memória (aproximada)",mem?mem+" GB":"não informada");
+ rows+=row("Taxa de atualização da tela","≈ "+hz+" Hz");
+ var c=navigator.connection||navigator.mozConnection;
+ if(c){rows+=row("Conexão",(c.effectiveType||"?").toUpperCase()+(c.downlink?" · "+c.downlink+" Mbps":"")+(c.rtt?" · "+c.rtt+" ms":""));
+  if(c.saveData)alerts.push("O modo de economia de dados está ligado. Desligue para não prejudicar a conexão.");
+  if((c.rtt&&c.rtt>150)||c.effectiveType==="2g"||c.effectiveType==="3g")alerts.push("Sua conexão parece fraca. Chegue perto do roteador ou troque de rede.")}
+ else rows+=row("Conexão","não informada neste navegador");
+ try{if(navigator.getBattery){var bt=await navigator.getBattery(),lv=Math.round(bt.level*100);rows+=row("Bateria",lv+"%"+(bt.charging?" · carregando":""));
+  if(bt.charging)alerts.push("Evite jogar carregando: aquece o aparelho e pode derrubar os quadros.");
+  if(lv<20&&!bt.charging)alerts.push("Bateria baixa. Carregue antes de jogar.")}else rows+=row("Bateria","não informada neste navegador")}catch(e){rows+=row("Bateria","não informada")}
+ var tier=(cores>=8&&(!mem||mem>=6))?2:(cores>=6&&(!mem||mem>=4))?1:0;
+ var P=[["Básico","Gráficos Suave, sombras desligadas e taxa de quadros Alta."],["Intermediário","Gráficos Padrão, sombras desligadas e taxa de quadros Alta ou Máxima."],["Forte","Gráficos Ultra se não esquentar e taxa de quadros Máxima."]][tier];
+ var hzLine=hz===60?"A tela mediu 60 Hz. Se o seu celular tem 90 ou 120 Hz, ative a taxa alta em Configurações > Tela.":"Sua tela está rodando em ≈ "+hz+" Hz. Ótimo para fluidez.";
+ var hzOpt=["60","90","120","144","240"];if(hzOpt.indexOf(String(hz))>-1){S.hz=String(hz);save();hzDraw()}
+ var h=rows+'<div class="info dgs"><b style="color:#fff">Perfil sugerido: '+P[0]+'</b><br>'+P[1]+'<br><br>'+hzLine+'</div>';
+ alerts.forEach(function(a){h+='<div class="obs">⚠ '+a+'</div>'});
+ h+='<p class="cap">É uma estimativa pelas informações que o navegador entrega. Os valores podem variar um pouco.</p>';
+ out.innerHTML=h;btn.disabled=false;btn.textContent="Analisar de novo";use("opt")};
+
+var NK={t:"",est:"bold",dec:"0",inv:false,pos:"fim",tipo:"0",qtd:"1"};
+if(S.nick&&typeof S.nick==="object")Object.assign(NK,S.nick);
+var NE=[["normal","Normal"],["bold","Negrito"],["script","Cursivo"],["fraktur","Gótico"],["dbl","Duplo"],["mono","Mono"],["small","Versalete"]];
+var DEC=[["0","Nenhum","",""],["1","★ ★","★ "," ★"],["2","✦ ✦","✦ "," ✦"],["3","꧁ ꧂","꧁","꧂"],["4","『 』","『","』"],["5","【 】","【","】"],["6","♛ ♛","♛ "," ♛"]];
+var NKI=["\u3164","\u2800","\u200B"];
+var NP=[["inicio","Começo"],["meio","Meio"],["fim","Fim"]];
+var NTY=[["0","Tipo 1"],["1","Tipo 2"],["2","Tipo 3"]];
+var NQ=[["1","1"],["2","2"],["3","3"]];
+function nkMap(s,est){
+ var SM={a:"ᴀ",b:"ʙ",c:"ᴄ",d:"ᴅ",e:"ᴇ",f:"ꜰ",g:"ɢ",h:"ʜ",i:"ɪ",j:"ᴊ",k:"ᴋ",l:"ʟ",m:"ᴍ",n:"ɴ",o:"ᴏ",p:"ᴘ",q:"ǫ",r:"ʀ",s:"ꜱ",t:"ᴛ",u:"ᴜ",v:"ᴠ",w:"ᴡ",x:"x",y:"ʏ",z:"ᴢ"};
+ var DB={C:"ℂ",H:"ℍ",N:"ℕ",P:"ℙ",Q:"ℚ",R:"ℝ",Z:"ℤ"};
+ var B={bold:[0x1D5D4,0x1D5EE,0x1D7EC],script:[0x1D4D0,0x1D4EA,null],fraktur:[0x1D56C,0x1D586,null],dbl:[0x1D538,0x1D552,0x1D7D8],mono:[0x1D670,0x1D68A,0x1D7F6]};
+ return Array.from(s).map(function(ch){
+  var c=ch.charCodeAt(0);
+  if(est==="normal")return ch;
+  if(est==="small")return /[a-z]/i.test(ch)?SM[ch.toLowerCase()]:ch;
+  var b=B[est];if(!b)return ch;
+  if(est==="dbl"&&DB[ch])return DB[ch];
+  if(c>=65&&c<=90)return String.fromCodePoint(b[0]+c-65);
+  if(c>=97&&c<=122)return String.fromCodePoint(b[1]+c-97);
+  if(c>=48&&c<=57&&b[2])return String.fromCodePoint(b[2]+c-48);
+  return ch}).join("")}
+function nkBuild(vis){
+ var base=nkMap(NK.t.trim(),NK.est);if(!base)return "";
+ var n=parseInt(NK.qtd,10)||1,inv=NK.inv?(vis?Array(n+1).join("·"):Array(n+1).join(NKI[parseInt(NK.tipo,10)]||NKI[0])):"";
+ var d=DEC[parseInt(NK.dec,10)]||DEC[0],a=Array.from(base);
+ if(inv&&NK.pos==="meio"){var m=Math.ceil(a.length/2);base=a.slice(0,m).join("")+inv+a.slice(m).join("")}
+ var r=d[2]+base+d[3];
+ if(inv&&NK.pos==="inicio")r=inv+r;
+ if(inv&&NK.pos==="fim")r=r+inv;
+ return r}
+function nkRes(){var r=nkBuild(false),el=document.getElementById("nkr"),c=document.getElementById("nkc"),cp=document.getElementById("nkcp");
+ if(!r){el.textContent="Seu nick aparece aqui";el.className="nkres vazio";c.textContent="";cp.disabled=true;return}
+ el.textContent=r;el.className="nkres";cp.disabled=false;
+ c.textContent=Array.from(r).length+" caracteres"+(NK.inv?" · prévia com o espaço marcado: "+nkBuild(true):"")}
+function nkChips(id,list,cur,fn,lab){var el=document.getElementById(id);el.innerHTML="";
+ list.forEach(function(o){var b=document.createElement("button");b.textContent=lab(o);b.setAttribute("aria-pressed",String(o[0]===cur));b.onclick=function(){fn(o[0]);nkDraw()};el.appendChild(b)})}
+function nkDraw(){
+ nkChips("nke",NE,NK.est,function(v){NK.est=v},function(o){return nkMap("Nick",o[0])});
+ nkChips("nkd",DEC,NK.dec,function(v){NK.dec=v},function(o){return o[1]});
+ nkChips("nkp",NP,NK.pos,function(v){NK.pos=v},function(o){return o[1]});
+ nkChips("nkty",NTY,NK.tipo,function(v){NK.tipo=v},function(o){return o[1]});
+ nkChips("nkq",NQ,NK.qtd,function(v){NK.qtd=v},function(o){return o[1]});
+ document.getElementById("nki").setAttribute("aria-pressed",String(NK.inv));
+ document.getElementById("nko").hidden=!NK.inv;
+ nkRes();S.nick=NK;save()}
+var nkt=document.getElementById("nkt");nkt.value=NK.t;
+nkt.oninput=function(){NK.t=nkt.value;nkRes();S.nick=NK;save()};
+var nki=document.getElementById("nki");
+nki.onclick=function(){var on=!NK.inv;var go=function(){NK.inv=on;nkDraw()};if(on)ligar(nki,go);else go()};
+document.getElementById("nkcp").onclick=function(){var me=this,t=nkBuild(false);
+ function volta(m){me.textContent=m;setTimeout(function(){me.textContent="Copiar nick"},1600)}
+ if(!t){volta("Digite um nick primeiro");return}
+ function ok(){use("nick");volta("Copiado")}
+ function fb(){try{var ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,t.length);var r=document.execCommand("copy");document.body.removeChild(ta);if(r)ok();else volta("Não foi possível copiar")}catch(x){volta("Não foi possível copiar")}}
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}};
+nkDraw();
+
+var WS=[['<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/><circle cx="12" cy="12" r="2.5"/></svg>',"Bem-vindo ao NEXUS X","Sensi, mira e desempenho para Free Fire, tudo num só lugar.",""],
+['<svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg>',"Sensi sob medida","Escolha o seu aparelho e receba na hora uma sugestão de sensibilidade para testar.",""],
+['<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>',"Mira, FPS e Hz","FanTrick, FPS Boost, Hz Boost e Boneco Lento guardam as suas preferências neste aparelho.",""],
+['<svg viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-5"/></svg>',"Diagnóstico do celular","Na aba Otimizar você mede o seu aparelho e mantém a tela ligada durante a partida.","Nenhum app muda o jogo por você. Use como guia e treine."]];
+var wi=0,wel=document.getElementById("wel");
+function wdraw(){var w=WS[wi];
+ document.querySelector(".wlogo").innerHTML='<img alt="NEXUS X" src="'+document.querySelector(".logo img").src+'">';
+ document.getElementById("wsl").innerHTML='<div class="wsl"><div class="wic">'+w[0]+'</div><h2>'+w[1]+'</h2><p>'+w[2]+'</p>'+(w[3]?'<small>'+w[3]+'</small>':'')+'</div>';
+ document.getElementById("wdots").innerHTML=WS.map(function(x,i){return '<i'+(i===wi?' class="on"':'')+'></i>'}).join("");
+ document.getElementById("wnx").textContent=wi===WS.length-1?"Começar":"Próximo";
+ document.getElementById("wsk").style.visibility=wi===WS.length-1?"hidden":"visible"}
+function wend(){S.welcome=true;save();wel.hidden=true;window.scrollTo(0,0)}
+document.getElementById("wnx").onclick=function(){if(wi<WS.length-1){wi++;wdraw()}else wend()};
+document.getElementById("wsk").onclick=wend;
+document.getElementById("wrep").onclick=function(){wi=0;wdraw();wel.hidden=false};
+if(!S.welcome){wdraw();wel.hidden=false}
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+</script>
+</body>
+</html>
